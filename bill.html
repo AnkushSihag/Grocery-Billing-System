@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Final Bill</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container my-4">
+    <div class="text-center">
+      <h1 class="display-6">🧾 Final Bill</h1>
+    </div>
+
+    {% if bill_items %}
+    <div class="card mt-4">
+      <div class="card-body">
+        <table class="table">
+          <thead class="table-light">
+            <tr>
+              <th>Item</th>
+              <th class="text-center">Qty</th>
+              <th class="text-end">Price (₹)</th>
+              <th class="text-end">Subtotal (₹)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for b in bill_items %}
+            <tr>
+              <td>{{ b.name }}</td>
+              <td class="text-center">{{ b.qty }}</td>
+              <td class="text-end">{{ "%.2f"|format(b.price) }}</td>
+              <td class="text-end">{{ "%.2f"|format(b.subtotal) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <div class="text-end me-2">
+          <p>Total: <strong>₹{{ "%.2f"|format(total) }}</strong></p>
+          <p>Discount: <strong>₹{{ "%.2f"|format(discount) }}</strong></p>
+          <h4>Final Payable: <strong>₹{{ "%.2f"|format(final_total) }}</strong></h4>
+
+        </div>
+
+        <div class="text-center mt-3">
+          <a href="/" class="btn btn-secondary">Back to Shop</a>
+          <button onclick="window.print()" class="btn btn-success ms-2">Print Bill</button>
+        </div>
+      </div>
+    </div>
+    {% else %}
+      <div class="alert alert-warning mt-4">Cart empty — no items selected. <a href="/">Go back</a></div>
+    {% endif %}
+  </div>
+</body>
+</html>

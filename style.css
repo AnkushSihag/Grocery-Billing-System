@@ -1,0 +1,16 @@
+body {
+  background: linear-gradient(180deg, #f0fbfb 0%, #ffffff 100%);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.card {
+  border-radius: 12px;
+  box-shadow: 0 6px 14px rgba(16, 24, 40, 0.06);
+}
+
+.btn-primary {
+  background-color: #1976d2;
+  border-color: #1976d2;
+}
+
+footer { margin-top: 24px; }
